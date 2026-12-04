@@ -2,17 +2,17 @@
 
 Tài liệu này điều phối toàn bộ công việc cho nhóm **3 thành viên** trên fork chung `https://github.com/double-n-021/K5-L3-Track5-DAY05-HomNayKhongCoTen-SecurityLifecycle` cho cả **3 giờ thực hành trên lớp (3 chu trình + Lab 5)** lẫn **Checkpoint 1 (Data Governance Charter)**.
 
-Hiện tại bảng phân công sử dụng 3 vị trí chuẩn là `Member A`, `Member B`, `Member C` và **chưa gán cố định cá nhân nào vào vị trí nào**. Khi bắt đầu buổi làm việc, 3 thành viên tự nhận vị trí vào bảng ở Mục 1 rồi đồng bộ sang [TEAM.md](../TEAM.md).
+Hiện tại nhóm đã chốt ánh xạ 3 vị trí chuẩn (`Member A`, `Member B`, `Member C`) tương ứng với 3 tài khoản GitHub và cập nhật đồng bộ sang [TEAM.md](../TEAM.md).
 
-## 1. Danh sách thành viên trên fork (chưa chốt vị trí)
+## 1. Danh sách thành viên trên fork
 
 Theo quy định của fork công khai trong [TEAM.md](../TEAM.md), chỉ sử dụng tên tài khoản GitHub và để trống họ tên, MSSV.
 
 | Tài khoản GitHub | Trạng thái trên fork | Vị trí nhận (`Member A` / `Member B` / `Member C`) |
 | - | - | - |
-| `@double-n-021` | Owner của fork | (Chưa điền) |
-| `@Jay-Gabriel` | Collaborator (đã gửi lời mời) | (Chưa điền) |
-| `@thbao4545` | Collaborator (đã gửi lời mời) | (Chưa điền) |
+| `@Jay-Gabriel` | Collaborator | `Member A` |
+| `@thbao4545` | Collaborator | `Member B` |
+| `@double-n-021` | Owner của fork | `Member C` |
 
 ## 2. Nguyên tắc phân công đều và kỷ luật làm việc
 

@@ -1,4 +1,4 @@
-# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm …
+# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm HomNayKhongCoTen
 
 > Điền trong giờ. Mỗi ô "…" phải được thay bằng nội dung thật trước khi chạy `python3 -m labkit`.
 > Ghi đúng kết quả máy in ra; không chạy lại cho tới khi đẹp.
@@ -48,15 +48,21 @@
 ## Chặng 4 · Lịch lưu giữ
 
 | Việc | Tổng số dòng (từ `kiem_luu_giu.py`) |
-|---|---:|
-| XOA | … |
-| AN_DANH | … |
-| LUU_TRU_LANH | … |
-| GIỮ PHÁP LÝ | … |
+| - | -: |
+| XOA | 10.951.000 |
+| AN_DANH | 118.598.000 |
+| LUU_TRU_LANH | 548.000 |
+| GIỮ PHÁP LÝ | 1.989.000 |
 
-- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: …
-- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: …
-- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: …
-- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: …
+*(Kiểm chứng tại ngày mặc định `2026-12-03`: ngoài 4 nhóm trên còn `191.962.000` dòng ở trạng thái `GIỮ` do còn hạn. Khi chạy mô phỏng sang tương lai `--ngay 2027-12-31`: `AN_DANH` tăng lên `202.429.000`, `GIỮ` giảm còn `103.661.000`, `LUU_TRU_LANH` tăng lên `1.427.000`, `XOA` tăng lên `14.542.000`, còn `GIỮ PHÁP LÝ` giữ nguyên `1.989.000` dòng).*
 
-**Kết luận:** …
+- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT:
+  - `chuyen_di` (hợp đồng vận tải điện tử): **Nghị định 158/2024/NĐ-CP, điểm c khoản 2 Điều 18** quy định đơn vị kinh doanh vận tải lưu trữ dữ liệu hợp đồng điện tử **tối thiểu 03 năm (`36` tháng)**; lịch đặt `36` tháng rồi chuyển `AN_DANH`.
+  - `du_lieu_gsht` (dữ liệu thiết bị giám sát hành trình): **Thông tư 71/2024/TT-BCA, Điều 6** quy định lưu trữ tra cứu trên hệ thống **tối thiểu `01` năm (`12` tháng)** và sao lưu lưu trữ ngoài hệ thống **tối thiểu `03` năm (`36` tháng)**; lịch đặt `36` tháng (`XOA` khi hết hạn và không bị giữ pháp lý).
+  - `hinh_anh_lai_xe` (hình ảnh từ thiết bị ghi nhận hình ảnh người lái xe): **Thông tư 71/2024/TT-BCA, Điều 6** quy định lưu trữ tra cứu trên hệ thống **tối thiểu `03` tháng** và sao lưu ngoài hệ thống **tối thiểu `01` năm (`12` tháng)**; lịch đặt `12` tháng (`XOA` khi hết hạn).
+  - Vì sao `diem_gps_tho` không theo sàn GSHT: `diem_gps_tho` là tọa độ GPS thô thu thập mỗi 5 giây **từ ứng dụng di động của tài xế**, không phải dữ liệu từ thiết bị giám sát hành trình (GSHT) gắn trên xe theo Thông tư 71/2024/TT-BCA; mặt khác theo **Nghị định 356/2025/NĐ-CP điểm h khoản 1 Điều 4**, dữ liệu vị trí qua dịch vụ định vị là dữ liệu cá nhân nhạy cảm nên phải áp dụng nguyên tắc giảm thiểu và chỉ giữ ngắn theo mục đích (`12` tháng rồi `AN_DANH`, đang chờ Pháp chế duyệt rút ngắn còn 3 đến 6 tháng).
+- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: Các tập không có sàn luật chuyên ngành cụ thể (`diem_gps_tho`, `chat_ho_tro`, `ghi_am_tong_dai`, `anh_cccd_tai_xe`, `anh_khuon_mat_tai_xe`) hiện đặt theo mục đích công khai theo **Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15 (Điều 16, 17, 20)** và **Nghị định 356/2025/NĐ-CP (Điều 4)**. Các câu hỏi đã mở chờ Pháp chế trả lời: `(1)` Với `anh_cccd_tai_xe` và `anh_khuon_mat_tai_xe`, mốc tính thời hạn xóa có thể chuyển từ `cuoi_nam_tao` sang mốc sau ngày tài xế chấm dứt hợp đồng (hoặc xóa ngay ảnh khuôn mặt khi tài xế nghỉ việc) không? `(2)` Thời hạn `12` tháng cho `diem_gps_tho` có thể rút xuống `3` hoặc `6` tháng theo chu kỳ khiếu nại và hậu kiểm `TT 71/2024/TT-BCA` đối với dữ liệu camera tại máy chủ đơn vị vận tải không?
+- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: Vì dữ liệu đang là chứng cứ phục vụ tranh chấp, thanh tra hoặc tố tụng (`du-lieu/giu_phap_ly.csv`: 3 tập năm 2022 gồm `chat_ho_tro`, `ghi_am_tong_dai`, `du_lieu_gsht` đang là chứng cứ vụ kiện tai nạn tháng 8/2022 đang xét xử); việc xóa dù hết hạn lưu giữ bình thường sẽ làm mất chứng cứ và vi phạm nghĩa vụ tố tụng. Chỉ **người yêu cầu giữ có thẩm quyền hoặc người đứng đầu bộ phận Pháp chế** (`Trưởng ban Pháp chế`, hoặc `Kế toán trưởng` phối hợp Pháp chế đối với lệnh giữ kiểm tra thuế khi có quyết định kết thúc thanh tra) mới có quyền gỡ lệnh giữ khi có văn bản/xác nhận kết thúc vụ việc (ví dụ lệnh giữ `anh_cccd_tai_xe` năm 2020 đã hết hiệu lực ngày `2025-06-30` nên đến `2026-12-03` được chuyển sang `XOA`).
+- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: **Owner nghiệp vụ** của từng tập dữ liệu (ví dụ `Trưởng khối Tài chính`, `Trưởng khối Vận hành`, `Trưởng nhóm Quản lý tài xế`, `Trưởng bộ phận Chăm sóc khách hàng`, `CISO`) là người ký phê duyệt lệnh xóa sau khi **Pháp chế xác nhận không có lệnh giữ pháp lý hiệu lực**; `Data Engineering / IT` (custodian) chỉ thực thi kỹ thuật. Bằng chứng xóa (gồm `ma_lo`, `tap_du_lieu`, `so_dong`, `ngay_thuc_hien`, `chu_ky_duyet_owner`, `xac_nhan_phap_che`, `hash_nhat_ky`) được lưu tại **nhật ký kiểm toán bất biến (immutable audit log)** của hệ thống quản trị lưu trữ và thư mục biên bản tuân thủ do Văn phòng Governance & Pháp chế đồng quản lý.
+
+**Kết luận:** Hoàn tất Chặng 4 (lịch lưu giữ 10 tập dữ liệu tại `ngay-05/lich-luu-giu.csv` khớp 100% quy định `NĐ 174/2016/NĐ-CP`, `NĐ 158/2024/NĐ-CP`, `TT 71/2024/TT-BCA`, `NĐ 53/2022/NĐ-CP`, `NĐ 356/2025/NĐ-CP`, `Luật 19/2023/QH15` và tôn trọng đầy đủ 3 lệnh giữ pháp lý đang hiệu lực cùng 1 lệnh đã hết hiệu lực `2025-06-30`). Phần Chặng 1, Chặng 2 (Member B) và Chặng 3 (Member A) đang chờ ghép hoàn chỉnh để chốt toàn bộ Lab 5.

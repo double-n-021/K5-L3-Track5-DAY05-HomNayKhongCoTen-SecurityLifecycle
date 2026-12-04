@@ -1,11 +1,11 @@
 tap_du_lieu,thoi_han_thang,tinh_tu,can_cu,khi_het_han,owner,ghi_chu
-anh_cccd_tai_xe,,cuoi_nam_tao,,,,
-anh_khuon_mat_tai_xe,,cuoi_nam_tao,,,,
-chat_ho_tro,,cuoi_nam_tao,,,,
-chung_tu_thanh_toan,,cuoi_nam_tao,,,,
-chuyen_di,,cuoi_nam_tao,,,,
-diem_gps_tho,,cuoi_nam_tao,,,,
-du_lieu_gsht,,cuoi_nam_tao,,,,
-ghi_am_tong_dai,,cuoi_nam_tao,,,,
-hinh_anh_lai_xe,,cuoi_nam_tao,,,,
-log_dang_nhap,,cuoi_nam_tao,,,,
+anh_cccd_tai_xe,36,cuoi_nam_tao,"DLCN nhạy cảm theo NĐ 356/2025/NĐ-CP điểm i khoản 1 Điều 4; mục đích eKYC và đối chiếu nghĩa vụ thuế/hợp đồng (Luật 19/2023/QH15 Điều 16, 17, 20); chờ Pháp chế xác nhận mốc tính từ ngày chấm dứt hợp đồng",XOA,Trưởng nhóm Quản lý tài xế,"Lệnh giữ pháp lý năm 2020 đã hết hiệu lực 2025-06-30 nên áp dụng lại lịch tiêu hủy an toàn"
+anh_khuon_mat_tai_xe,12,cuoi_nam_tao,"DLCN nhạy cảm (sinh trắc học) theo NĐ 356/2025/NĐ-CP điểm đ khoản 1 Điều 4; mục đích đối chiếu đăng nhập (Luật 19/2023/QH15 Điều 16, 17, 20); chờ Pháp chế xác nhận xóa ngay khi tài xế nghỉ việc",XOA,Trưởng nhóm Quản lý tài xế,"Tiêu hủy an toàn kèm biên bản, không giữ quá mục đích xác thực"
+chat_ho_tro,24,cuoi_nam_tao,"Không có sàn luật riêng; mục đích giải quyết khiếu nại và bảo vệ quyền lợi người tiêu dùng (Luật 19/2023/QH15 Điều 16, 17, 20); chờ Pháp chế xác nhận thời hạn 24 tháng",XOA,Trưởng bộ phận Chăm sóc khách hàng,"Tôn trọng giữ pháp lý vụ kiện 2022 của Trưởng ban Pháp chế"
+chung_tu_thanh_toan,120,cuoi_nam_tao,"NĐ 174/2016/NĐ-CP Điều 13 (chứng từ kế toán dùng trực tiếp ghi sổ lưu tối thiểu 10 năm)",XOA,Trưởng khối Tài chính,"Hết 10 năm tiêu hủy an toàn có biên bản sau khi rà không có giữ pháp lý"
+chuyen_di,36,cuoi_nam_tao,"NĐ 158/2024/NĐ-CP điểm c khoản 2 Điều 18 (lưu trữ dữ liệu hợp đồng vận tải điện tử tối thiểu 03 năm)",AN_DANH,Trưởng khối Vận hành,"Hết 36 tháng ẩn danh bỏ định danh khách/tài xế để giữ thống kê kinh doanh"
+diem_gps_tho,12,cuoi_nam_tao,"Không theo sàn GSHT (dữ liệu từ app tài xế); vị trí qua định vị là DLCN nhạy cảm theo NĐ 356/2025/NĐ-CP điểm h khoản 1 Điều 4; mục đích tra cứu khiếu nại lộ trình (Luật 19/2023/QH15 Điều 16, 17, 20); chờ Pháp chế xác nhận rút ngắn còn 3-6 tháng",AN_DANH,Trưởng khối Vận hành,"Hết hạn ẩn danh tổng hợp mật độ theo khu vực/giờ, xóa tọa độ gắn tài xế"
+du_lieu_gsht,36,cuoi_nam_tao,"Thông tư 71/2024/TT-BCA Điều 6 (lưu tra cứu trên hệ thống tối thiểu 01 năm, sao lưu ngoài hệ thống tối thiểu 03 năm)",XOA,Trưởng khối Vận hành,"Tôn trọng giữ pháp lý năm 2022 cho vụ kiện tai nạn 8/2022"
+ghi_am_tong_dai,24,cuoi_nam_tao,"Không có sàn luật riêng; mục đích kiểm soát chất lượng tổng đài và giải quyết khiếu nại (Luật 19/2023/QH15 Điều 16, 17, 20); chờ Pháp chế xác nhận thời hạn",XOA,Trưởng bộ phận Chăm sóc khách hàng,"Tôn trọng giữ pháp lý năm 2022 cùng vụ kiện tai nạn 8/2022"
+hinh_anh_lai_xe,12,cuoi_nam_tao,"Thông tư 71/2024/TT-BCA Điều 6 (lưu tra cứu trên hệ thống tối thiểu 03 tháng, sao lưu ngoài hệ thống tối thiểu 01 năm); chờ Pháp chế xác nhận thêm phạm vi áp dụng tại máy chủ đơn vị vận tải",XOA,Trưởng nhóm Quản lý tài xế,"Hình ảnh cá nhân tài xế trong cabin, hết hạn 12 tháng tiêu hủy an toàn"
+log_dang_nhap,24,cuoi_nam_tao,"NĐ 53/2022/NĐ-CP khoản 3 Điều 27 (nhật ký hệ thống tối thiểu 12 tháng) và khoản 1 Điều 27 (dữ liệu địa chỉ IP đăng nhập/đăng xuất tối thiểu 24 tháng)",LUU_TRU_LANH,Giám đốc An ninh thông tin (CISO),"Hết 24 tháng chuyển lưu trữ lạnh giới hạn quyền để phục vụ kiểm toán bảo mật định kỳ"
