@@ -11,7 +11,7 @@ Theo quy định của fork công khai trong [TEAM.md](../TEAM.md), chỉ sử d
 | Tài khoản GitHub | Trạng thái trên fork | Vị trí nhận (`Member A` / `Member B` / `Member C`) |
 | - | - | - |
 | `@double-n-021` | Owner của fork | (Chưa điền) |
-| `@Jay-Gabriel` | Collaborator (đã gửi lời mời) | (Chưa điền) |
+| `@Jay-Gabriel` | Collaborator (đã gửi lời mời) | Member A |
 | `@thbao4545` | Collaborator (đã gửi lời mời) | (Chưa điền) |
 
 ## 2. Nguyên tắc phân công đều và kỷ luật làm việc
