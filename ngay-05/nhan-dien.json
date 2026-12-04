@@ -4,16 +4,102 @@
   "nhan_dien": [
     {
       "loai": "EMAIL",
-      "mau": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"],
+      "mau": [
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+      ],
       "diem": 0.9,
       "ngu_canh": [],
       "loai_tru": []
     },
     {
       "loai": "SDT",
-      "mau": ["\\b0\\d{9}\\b"],
-      "diem": 0.6,
-      "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
+      "mau": [
+        "(?<![\\w+])(?:0(?:3|5|7|8|9)\\d{2}[ .]?\\d{3}[ .]?\\d{3}|\\+84[ .]?(?:3|5|7|8|9)\\d[ .]?\\d{3}[ .]?\\d{4})(?!\\d)"
+      ],
+      "diem": 0.8,
+      "ngu_canh": [
+        "số điện thoại",
+        "sđt",
+        "gọi",
+        "liên hệ"
+      ],
+      "loai_tru": []
+    },
+    {
+      "loai": "CCCD",
+      "mau": [
+        "(?<!\\d)\\d{12}(?!\\d)"
+      ],
+      "diem": 0.2,
+      "ngu_canh": [
+        "cccd",
+        "căn cước",
+        "định danh"
+      ],
+      "them_khi_co_ngu_canh": 0.6,
+      "loai_tru": [
+        "khiếu nại"
+      ],
+      "kiem_tra": "ma_tinh_cccd"
+    },
+    {
+      "loai": "BIEN_SO",
+      "mau": [
+        "\\b\\d{2}[A-Z]{1,2}\\d?[- ]\\d{3}\\.\\d{2}\\b"
+      ],
+      "diem": 0.9,
+      "ngu_canh": [],
+      "loai_tru": []
+    },
+    {
+      "loai": "STK",
+      "mau": [
+        "(?<!\\d)\\d{9,14}(?!\\d)"
+      ],
+      "diem": 0.2,
+      "ngu_canh": [
+        "stk",
+        "tài khoản",
+        "ngân hàng"
+      ],
+      "them_khi_co_ngu_canh": 0.6,
+      "loai_tru": [
+        "khiếu nại"
+      ]
+    },
+    {
+      "loai": "THE",
+      "mau": [
+        "(?<!\\d)(?:\\d{16}|\\d{4}(?: \\d{4}){3})(?!\\d)"
+      ],
+      "diem": 0.9,
+      "ngu_canh": [],
+      "loai_tru": [],
+      "kiem_tra": "luhn"
+    },
+    {
+      "loai": "HO_TEN",
+      "mau": [
+        "(?<!\\w)(?:Nguyễn|Trần|Lê|Phạm|Hoàng|Huỳnh|Phan|Vũ|Võ|Đặng|Bùi|Đỗ|Hồ|Ngô|Dương|Lý|Trịnh|Đinh|Mai|Đoàn|Tạ|Lưu|Cao|Lâm|Trương)\\s+[A-ZÀ-ỸĐ][a-zà-ỹđ]+(?:\\s+[A-ZÀ-ỸĐ][a-zà-ỹđ]+){0,2}\\b"
+      ],
+      "diem": 0.65,
+      "ngu_canh": [
+        "khách",
+        "tài xế",
+        "chị",
+        "anh",
+        "tên",
+        "chủ tài khoản"
+      ],
+      "loai_tru": []
+    },
+    {
+      "loai": "DIA_CHI",
+      "mau": [
+        "\\bsố\\s+\\d{1,4}[A-Za-z]?(?:\\s+ngõ\\s+\\d{1,4}[A-Za-z]?)?\\s+(?:[A-ZÀ-ỸĐ][a-zà-ỹđ]+)(?:\\s+[A-ZÀ-ỸĐ][a-zà-ỹđ]+){0,5}\\b"
+      ],
+      "diem": 0.9,
+      "ngu_canh": [],
       "loai_tru": []
     }
   ]
