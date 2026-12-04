@@ -12,7 +12,7 @@
 
 - Bộ nhận diện khó: họ tên và địa chỉ; hình thức rất đa dạng và tên đường có thể giống tên người.
 - Báo nhầm: lần chạy cuối không có báo nhầm trên tập dev; không thể kết luận không có báo nhầm ở dữ liệu khác.
-- Nguồn: Codex đề xuất regex, điểm và ngữ cảnh; nhóm cần rà và xác nhận trên tập dev trước khi nộp.
+- Nguồn: Codex đề xuất regex, điểm và ngữ cảnh; nhóm đã rà soát và kiểm thử xác nhận trên tập dev (F1 = 1,00) trước khi xuất bản che trên tập kiểm.
 
 ## Chặng 2 · Che theo người nhận
 
@@ -27,9 +27,9 @@ Người nhận dự kiến: nhà khoa học dữ liệu cần nối các bản 
 | HO_TEN | `thay:<HO_TEN>` | Nhà khoa học dữ liệu | Không cần tên gốc để phân tích. |
 
 - `token` tất định cho phép nối các bản ghi; `thay` tạo cùng một nhãn cho mọi số nên không phân biệt được khách. Token cũng cho phép liên kết giữa các tập nên chỉ dùng khi cần nối.
-- Đề xuất custodian giữ khóa tách biệt người nhận và lưu ngoài repo; nhóm cần xác nhận người giữ khóa. Tổng đài chỉ xem số thật theo quyền, trong ca và có ticket hỗ trợ hợp lệ.
+- Khóa `CASECO_KHOA_TOKEN` do Giám đốc An ninh thông tin (CISO) giữ vai trò owner bảo mật và Trưởng Data Engineering (custodian) vận hành trong kho bí mật tách biệt ngoài repo và tách biệt người nhận dữ liệu (khớp `capstone/van-hanh/charter-v0.md`). Tổng đài viên chỉ xem số thật theo đúng quyền, trong ca và có ticket hỗ trợ hợp lệ.
 - Chưa đủ cơ sở để dán bản đã che vào AI công cộng: phải rà nội dung còn sót và xác định bản đó thuộc lớp được phép. Token là dữ liệu giả danh, không mặc nhiên ẩn danh.
-- Lần xuất hiện tại dùng khóa mẫu của lab; cần dùng khóa riêng ngoài repo và xuất lại trước khi dùng token để nối thực tế. Tập kiểm chưa có nhãn; bộ nhận diện có thể bỏ sót.
+- Bản `ket-qua/chat_kiem_da_che.csv` đã được xuất bằng khóa truyền qua biến môi trường `CASECO_KHOA_TOKEN` ngoài repo (không lưu khóa trong mã nguồn hay tệp cấu hình); vì tập kiểm không có nhãn trong repo, nhóm cần rà chọn mẫu bản đã che định kỳ để phát hiện bỏ sót.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 
@@ -68,4 +68,4 @@ Người nhận dự kiến: nhà khoa học dữ liệu cần nối các bản 
 - Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: Vì dữ liệu đang là chứng cứ phục vụ tranh chấp, thanh tra hoặc tố tụng (`du-lieu/giu_phap_ly.csv`: 3 tập năm 2022 gồm `chat_ho_tro`, `ghi_am_tong_dai`, `du_lieu_gsht` đang là chứng cứ vụ kiện tai nạn tháng 8/2022 đang xét xử); việc xóa dù hết hạn lưu giữ bình thường sẽ làm mất chứng cứ và vi phạm nghĩa vụ tố tụng. Chỉ **người yêu cầu giữ có thẩm quyền hoặc người đứng đầu bộ phận Pháp chế** (`Trưởng ban Pháp chế`, hoặc `Kế toán trưởng` phối hợp Pháp chế đối với lệnh giữ kiểm tra thuế khi có quyết định kết thúc thanh tra) mới có quyền gỡ lệnh giữ khi có văn bản/xác nhận kết thúc vụ việc (ví dụ lệnh giữ `anh_cccd_tai_xe` năm 2020 đã hết hiệu lực ngày `2025-06-30` nên đến `2026-12-03` được chuyển sang `XOA`).
 - Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: **Owner nghiệp vụ** của từng tập dữ liệu (ví dụ `Trưởng khối Tài chính`, `Trưởng khối Vận hành`, `Trưởng nhóm Quản lý tài xế`, `Trưởng bộ phận Chăm sóc khách hàng`, `CISO`) là người ký phê duyệt lệnh xóa sau khi **Pháp chế xác nhận không có lệnh giữ pháp lý hiệu lực**; `Data Engineering / IT` (custodian) chỉ thực thi kỹ thuật. Bằng chứng xóa (gồm `ma_lo`, `tap_du_lieu`, `so_dong`, `ngay_thuc_hien`, `chu_ky_duyet_owner`, `xac_nhan_phap_che`, `hash_nhat_ky`) được lưu tại **nhật ký kiểm toán bất biến (immutable audit log)** của hệ thống quản trị lưu trữ và thư mục biên bản tuân thủ do Văn phòng Governance & Pháp chế đồng quản lý.
 
-**Kết luận:** Hoàn tất Chặng 4 (lịch lưu giữ 10 tập dữ liệu tại `ngay-05/lich-luu-giu.csv` khớp 100% quy định `NĐ 174/2016/NĐ-CP`, `NĐ 158/2024/NĐ-CP`, `TT 71/2024/TT-BCA`, `NĐ 53/2022/NĐ-CP`, `NĐ 356/2025/NĐ-CP`, `Luật 19/2023/QH15` và tôn trọng đầy đủ 3 lệnh giữ pháp lý đang hiệu lực cùng 1 lệnh đã hết hiệu lực `2025-06-30`). Phần Chặng 1, Chặng 2 (Member B) và Chặng 3 (Member A) đang chờ ghép hoàn chỉnh để chốt toàn bộ Lab 5.
+**Kết luận:** Đã ghép hoàn chỉnh toàn bộ 4 chặng của Lab 5 từ 3 thành viên: Chặng 1 & Chặng 2 (Member B — `@thbao4545`: `ngay-05/nhan-dien.json` đạt `F1 = 1,00` trên tập dev và `ngay-05/chinh-sach-che.json`), Chặng 3 (Member A — `@Jay-Gabriel`: `ngay-05/phan-loai-truong.csv` và `ngay-05/ma-tran-truy-cap.csv` khớp `10/10` yêu cầu `Y01..Y10`) và Chặng 4 (Member C — `@double-n-021`: lịch lưu giữ 10 tập dữ liệu tại `ngay-05/lich-luu-giu.csv` khớp quy định `NĐ 174/2016/NĐ-CP`, `NĐ 158/2024/NĐ-CP`, `TT 71/2024/TT-BCA`, `NĐ 53/2022/NĐ-CP`, `NĐ 356/2025/NĐ-CP`, `Luật 19/2023/QH15` cùng 3 lệnh giữ pháp lý hiệu lực và 1 lệnh hết hiệu lực `2025-06-30`).

@@ -41,5 +41,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @thbao4545
 
-- Việc đã làm: (Cập nhật khi hoàn thành gói Member B)
-- Điều học được: (Cập nhật khi hoàn thành gói Member B)
+- Việc đã làm: Nhận vị trí Member B — hoàn thiện bộ nhận diện 8 loại dữ liệu cá nhân đạt F1 = 1,00 trên tập dev (`ngay-05/nhan-dien.json`), cấu hình chính sách che theo người nhận (`ngay-05/chinh-sach-che.json`), hoàn thành Chặng 1–2 trong `ngay-05/lab-5.md`, đồng thời tích hợp mục Lineage và chất lượng dữ liệu (Ngày 4) vào `capstone/van-hanh/charter-v0.md` và `capstone/checkpoint-1.md`.
+- Điều học được: Cách kết hợp regex, từ ngữ cảnh, từ loại trừ và kiểm tra thuật toán (`luhn`, `ma_tinh_cccd`) để giảm báo nhầm khi nhận diện dữ liệu cá nhân trong văn bản tự do; phân biệt toán tử `token` tất định (cho phép nối bảng nhưng vẫn là dữ liệu giả danh cần giữ khóa ngoài repo) với `thay:<NHÃN>`, và kiểm tra nhất quán owner CDE xuyên suốt các ngày.
