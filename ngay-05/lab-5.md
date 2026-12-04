@@ -7,26 +7,29 @@
 
 | Lần chạy | Bộ nhận diện đã có | Precision | Recall | F1 | Báo nhầm đáng chú ý nhất |
 |---|---|---:|---:|---:|---|
-| Khởi đầu | EMAIL, SDT đơn giản | … | … | … | … |
-| Sau khi sửa | … | … | … | … | … |
+| Khởi đầu | EMAIL, SDT đơn giản | 1,00 | 0,14 | 0,25 | Không có trên tập dev |
+| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI | 1,00 | 1,00 | 1,00 | Không có trên tập dev; kết quả chưa chứng minh hiệu quả ngoài tập dev |
 
-- Bộ nhận diện nào khó nhất, vì sao: …
-- Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): …
-- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): …
+- Bộ nhận diện khó: họ tên và địa chỉ; hình thức rất đa dạng và tên đường có thể giống tên người.
+- Báo nhầm: lần chạy cuối không có báo nhầm trên tập dev; không thể kết luận không có báo nhầm ở dữ liệu khác.
+- Nguồn: Codex đề xuất regex, điểm và ngữ cảnh; nhóm cần rà và xác nhận trên tập dev trước khi nộp.
 
 ## Chặng 2 · Che theo người nhận
 
+Người nhận dự kiến: nhà khoa học dữ liệu cần nối các bản ghi theo số điện thoại; chỉ chia sẻ sau khi rà quyền và bản đã che.
+
 | Loại | Toán tử trong `chinh-sach-che.json` | Người nhận bản đã che | Vì sao chọn toán tử này |
 |---|---|---|---|
-| SDT | … | … | … |
-| CCCD | … | … | … |
-| STK | … | … | … |
-| THE | … | … | … |
-| HO_TEN | … | … | … |
+| SDT | `token` | Nhà khoa học dữ liệu | Mã ổn định hỗ trợ nối theo khách mà không hiển thị số gốc. |
+| CCCD | `thay:<CCCD>` | Nhà khoa học dữ liệu | Không cần định danh để phân tích. |
+| STK | `thay:<STK>` | Nhà khoa học dữ liệu | Giữ dấu hiệu có tài khoản, không đưa số gốc. |
+| THE | `thay:<THE>` | Nhà khoa học dữ liệu | Giữ dấu hiệu có thẻ, không đưa số gốc. |
+| HO_TEN | `thay:<HO_TEN>` | Nhà khoa học dữ liệu | Không cần tên gốc để phân tích. |
 
-- Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: …
-- Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: …
-- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: …
+- `token` tất định cho phép nối các bản ghi; `thay` tạo cùng một nhãn cho mọi số nên không phân biệt được khách. Token cũng cho phép liên kết giữa các tập nên chỉ dùng khi cần nối.
+- Đề xuất custodian giữ khóa tách biệt người nhận và lưu ngoài repo; nhóm cần xác nhận người giữ khóa. Tổng đài chỉ xem số thật theo quyền, trong ca và có ticket hỗ trợ hợp lệ.
+- Chưa đủ cơ sở để dán bản đã che vào AI công cộng: phải rà nội dung còn sót và xác định bản đó thuộc lớp được phép. Token là dữ liệu giả danh, không mặc nhiên ẩn danh.
+- Lần xuất hiện tại dùng khóa mẫu của lab; cần dùng khóa riêng ngoài repo và xuất lại trước khi dùng token để nối thực tế. Tập kiểm chưa có nhãn; bộ nhận diện có thể bỏ sót.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 
